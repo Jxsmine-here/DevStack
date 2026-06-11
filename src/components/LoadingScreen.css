@@ -1,0 +1,288 @@
+/* =========================
+   DEVSTACK LOADING SCREEN
+========================= */
+
+.loading-screen {
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #020617,
+    #0f172a,
+    #1e293b
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background Glow */
+
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #38bdf8;
+  filter: blur(200px);
+  opacity: 0.15;
+  border-radius: 50%;
+  top: -100px;
+  left: -100px;
+}
+
+.loading-screen::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #8b5cf6;
+  filter: blur(200px);
+  opacity: 0.12;
+  border-radius: 50%;
+  bottom: -100px;
+  right: -100px;
+}
+
+/* Main Container */
+
+.loader-content {
+  z-index: 10;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Icon */
+
+.loader-icon {
+  font-size: 5rem;
+  color: #38bdf8;
+  margin-bottom: 20px;
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Logo */
+
+.logo-text {
+  font-size: 4rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.logo-text span {
+  color: #38bdf8;
+}
+
+/* Subtitle */
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+/* Spinner Container */
+
+.spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Spinner */
+
+.spinner {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 5px solid rgba(255,255,255,0.08);
+  border-top: 5px solid #38bdf8;
+  animation: spin 1s linear infinite;
+}
+
+/* Dots */
+
+.loading-dots {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.loading-dots div {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.loading-dots div:nth-child(1) {
+  animation: bounce 1s infinite;
+}
+
+.loading-dots div:nth-child(2) {
+  animation: bounce 1s infinite 0.2s;
+}
+
+.loading-dots div:nth-child(3) {
+  animation: bounce 1s infinite 0.4s;
+}
+
+/* Grid Background */
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+/* Floating Orbs */
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: #38bdf8;
+  opacity: 0.08;
+}
+
+.orb1 {
+  width: 120px;
+  height: 120px;
+  top: 15%;
+  left: 10%;
+  animation: float 5s infinite ease-in-out;
+}
+
+.orb2 {
+  width: 80px;
+  height: 80px;
+  bottom: 15%;
+  right: 15%;
+  animation: float 4s infinite ease-in-out;
+}
+
+.orb3 {
+  width: 50px;
+  height: 50px;
+  top: 60%;
+  left: 20%;
+  animation: float 3s infinite ease-in-out;
+}
+
+/* Progress Text */
+
+.loading-text {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* Fade Animation */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Spin */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Float */
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Bounce */
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .logo-text {
+    font-size: 3rem;
+  }
+
+  .loader-icon {
+    font-size: 4rem;
+  }
+
+  .spinner {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .logo-text {
+    font-size: 2.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .loader-icon {
+    font-size: 3rem;
+  }
+}
